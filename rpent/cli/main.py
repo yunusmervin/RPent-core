@@ -37,6 +37,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import queue
 import shlex
 import sys
@@ -1053,6 +1054,31 @@ def main() -> int:
         except Exception as exc:
             agent_error = f"memory finalization failed: {type(exc).__name__}: {exc}"
             logger.error("%s", agent_error)
+
+    if (
+        getattr(args, "explore", False)
+        and memory_manager is not None
+        and os.environ.get("MEMORY_MCP_URL")
+    ):
+        from rpent.episode.mcp_hook import record_episode_via_mcp
+
+        try:
+            record_episode_via_mcp(
+                memory_manager,
+                run_state_dir=run_config.output_dir,
+                cell_tag=run_config.recipe_tag,
+                robot=robot_name,
+                task_desc=task_desc,
+                finish_result=finish_result,
+                stats=stats,
+                elapsed_s=elapsed,
+                memory_version=prompt_vars.get("memory_version"),
+                environment_success=environment_success,
+            )
+        except Exception as exc:
+            logger.warning(
+                "episode MCP finalization failed: %s: %s", type(exc).__name__, exc
+            )
 
     if category == "error":
         return 1
