@@ -19,7 +19,9 @@ from rpent.episode.mcp_hook import record_episode_via_mcp
 REPO = Path(__file__).resolve().parents[4]
 
 
-def test_disconnected_mcp_write_is_queued_without_raising(tmp_path, monkeypatch) -> None:
+def test_disconnected_mcp_write_is_queued_without_raising(
+    tmp_path, monkeypatch
+) -> None:
     root = tmp_path / "memory" / "libero"
     store = SimpleNamespace(root=root)
     run = tmp_path / "run"
@@ -57,6 +59,8 @@ def test_memory_client_does_not_import_kernel() -> None:
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for node in ast.walk(tree):
             if isinstance(node, ast.Import):
-                assert all(not alias.name.startswith("memory_kernel") for alias in node.names)
+                assert all(
+                    not alias.name.startswith("memory_kernel") for alias in node.names
+                )
             elif isinstance(node, ast.ImportFrom) and node.module:
                 assert not node.module.startswith("memory_kernel")

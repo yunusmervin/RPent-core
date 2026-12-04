@@ -1076,7 +1076,9 @@ def main() -> int:
                 environment_success=environment_success,
             )
         except Exception as exc:
-            logger.warning("episode MCP finalization failed: %s: %s", type(exc).__name__, exc)
+            logger.warning(
+                "episode MCP finalization failed: %s: %s", type(exc).__name__, exc
+            )
 
     if category == "error":
         return 1

@@ -88,7 +88,10 @@ def _write_outbox(
     root = Path(store.root).resolve()
     outbox = root / "_internal" / "outbox"
     outbox.mkdir(parents=True, exist_ok=True)
-    path = outbox / f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex}.json"
+    path = (
+        outbox
+        / f"{datetime.now(UTC).strftime('%Y%m%dT%H%M%S')}-{uuid.uuid4().hex}.json"
+    )
     payload = {
         "schema_version": 1,
         "robot": robot,
